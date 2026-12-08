@@ -10,6 +10,15 @@ require_once "$docroot/webGui/include/Wrappers.php";
 header('Content-Type: application/json');
 
 $action = $_POST['action'] ?? $_GET['action'] ?? '';
+
+// These actions persist configuration or send requests that change Signal state.
+if (in_array($action, ['test', 'createGroup', 'sendTest'], true) &&
+    ($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+    http_response_code(405);
+    header('Allow: POST');
+    echo json_encode(['error' => 'This action requires POST']);
+    exit;
+}
 $url = trim($_POST['url'] ?? '');
 
 if (empty($url)) {
