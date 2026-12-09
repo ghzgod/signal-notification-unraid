@@ -2,11 +2,11 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name "signal-notification">
 <!ENTITY author "ghzgod">
-<!ENTITY version "2026.02.22">
+<!ENTITY version "2026.12.09.01">
 <!ENTITY launch "Settings/Notifications">
 <!ENTITY pluginURL "https://raw.githubusercontent.com/ghzgod/signal-notification-unraid/main/signal-notification.plg">
 <!ENTITY source "/boot/config/plugins/&name;/&name;">
-<!ENTITY MD5 "e16c68831105b1afe8ccc4c55a7fe07a">
+<!ENTITY MD5 "52b19d66197b563bc4f69ede07c2dc23">
 ]>
 <PLUGIN name="&name;" author="&author;" version="&version;" launch="&launch;" pluginURL="&pluginURL;" icon="signal-notification.png" min="6.12.0" support="https://forums.unraid.net/topic/197144-signal-notification-agent/" project="https://github.com/ghzgod/signal-notification-unraid" readme="https://github.com/ghzgod/signal-notification-unraid#readme">
 
@@ -14,6 +14,9 @@
 ##Signal Notification Agent for Unraid
 
 ###&version;
+- Test, Create Group and Send Test now accept only POST requests, so a plain link can no longer save settings or send messages
+
+###2026.02.22
 - Initial release
 - Notification agent for Unraid's built-in notification system
 - Settings page with dynamic group selection via signal-cli JSON-RPC API
