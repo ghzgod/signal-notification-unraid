@@ -2,11 +2,11 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name "signal-notification">
 <!ENTITY author "ghzgod">
-<!ENTITY version "2026.12.11.01">
+<!ENTITY version "2026.12.11.02">
 <!ENTITY launch "Settings/Notifications">
 <!ENTITY pluginURL "https://raw.githubusercontent.com/ghzgod/unraid-signal-notification-agent/main/signal-notification.plg">
 <!ENTITY source "/boot/config/plugins/&name;/&name;">
-<!ENTITY MD5 "fc8d03574a7786b3ed784bbca251e5d6">
+<!ENTITY MD5 "722121e2c6790b9929cdcd28d1cc4ad7">
 ]>
 <PLUGIN name="&name;" author="&author;" version="&version;" launch="&launch;" pluginURL="&pluginURL;" icon="signal-notification.png" min="6.12.0" support="https://forums.unraid.net/topic/197144-signal-notification-agent/" project="https://github.com/ghzgod/unraid-signal-notification-agent" readme="https://github.com/ghzgod/unraid-signal-notification-agent#readme">
 
@@ -14,6 +14,9 @@
 ##Unraid Signal Notification Agent
 
 ###&version;
+- Install and uninstall messages and the settings script use the new name
+
+###2026.12.11.01
 - Renamed to Unraid Signal Notification Agent; the GitHub repo is now ghzgod/unraid-signal-notification-agent
 
 ###2026.12.10.02
@@ -37,7 +40,7 @@
 </CHANGES>
 
 <!--
-Signal Notification Agent for Unraid
+Unraid Signal Notification Agent
 Send Unraid system notifications to Signal groups via signal-cli.
 
 Requires a running signal-cli instance with the JSON-RPC API enabled.
@@ -69,7 +72,7 @@ mkdir -p /boot/config/plugins/&name;
 <INLINE>
 echo ""
 echo "-----------------------------------------------------------"
-echo " Signal Notification Agent for Unraid"
+echo " Unraid Signal Notification Agent"
 echo " Version: &version;"
 echo ""
 echo " Configure at: Settings > Notifications > Signal"
@@ -97,7 +100,7 @@ rmdir /boot/config/plugins/&name; 2>/dev/null
 
 echo ""
 echo "-----------------------------------------------------------"
-echo " Signal Notification Agent has been removed."
+echo " Unraid Signal Notification Agent has been removed."
 echo "-----------------------------------------------------------"
 echo ""
 </INLINE>

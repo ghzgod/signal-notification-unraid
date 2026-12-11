@@ -1,4 +1,4 @@
-/* Signal Notification Agent - UI enhancer
+/* Unraid Signal Notification Agent - UI enhancer
  * Auto-discovers signal-cli containers and upgrades GROUP_ID to a dropdown.
  */
 $(function() {
