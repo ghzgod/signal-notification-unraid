@@ -1,4 +1,4 @@
-# Signal Notification Agent for Unraid
+# Unraid Signal Notification Agent
 
 Send Unraid system notifications to Signal groups via [signal-cli](https://github.com/AsamK/signal-cli).
 
@@ -26,7 +26,7 @@ Search for "Signal Notification" in the Community Applications plugin.
 ### Manual Install
 Navigate to Plugins > Install Plugin and paste:
 ```
-https://raw.githubusercontent.com/ghzgod/signal-notification-unraid/main/signal-notification.plg
+https://raw.githubusercontent.com/ghzgod/unraid-signal-notification-agent/main/signal-notification.plg
 ```
 
 ## Setup
