@@ -2,11 +2,11 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name "signal-notification">
 <!ENTITY author "ghzgod">
-<!ENTITY version "2026.12.09.01">
+<!ENTITY version "2026.12.10.02">
 <!ENTITY launch "Settings/Notifications">
 <!ENTITY pluginURL "https://raw.githubusercontent.com/ghzgod/signal-notification-unraid/main/signal-notification.plg">
 <!ENTITY source "/boot/config/plugins/&name;/&name;">
-<!ENTITY MD5 "52b19d66197b563bc4f69ede07c2dc23">
+<!ENTITY MD5 "45a552c88a56b7dfcd271e2552c18321">
 ]>
 <PLUGIN name="&name;" author="&author;" version="&version;" launch="&launch;" pluginURL="&pluginURL;" icon="signal-notification.png" min="6.12.0" support="https://forums.unraid.net/topic/197144-signal-notification-agent/" project="https://github.com/ghzgod/signal-notification-unraid" readme="https://github.com/ghzgod/signal-notification-unraid#readme">
 
@@ -14,6 +14,13 @@
 ##Signal Notification Agent for Unraid
 
 ###&version;
+- signal.cfg on the flash drive is rewritten only when a setting changes, not on every visit to the settings page
+- Uninstall removes the plugin's settings, cached package and agent log
+- The Signal-CLI address must start with http:// or https://
+- Values saved to signal.cfg can no longer contain quotes or line breaks
+- A detected account number must be a phone number
+
+###2026.12.09.01
 - Test, Create Group and Send Test now accept only POST requests, so a plain link can no longer save settings or send messages
 
 ###2026.02.22
@@ -74,19 +81,20 @@ echo ""
 # Remove plugin files
 removepkg &name;
 
-# Remove notification agent scripts (enabled and disabled)
+# Remove notification agent scripts (enabled and disabled) and the agent log
 rm -f /boot/config/plugins/dynamix/notifications/agents/Signal.sh
 rm -f /boot/config/plugins/dynamix/notifications/agents-disabled/Signal.sh
+rm -f /var/log/notify_Signal
 
-# Remove config (keep config on flash for reinstall)
-# To fully remove, user can delete /boot/config/plugins/signal-notification/
+# Remove what this plugin stored on the flash drive: its settings and the
+# cached package. Anything else in the folder was put there by hand and is
+# left alone; the folder goes only once it is empty.
+rm -f /boot/config/plugins/&name;/signal.cfg /boot/config/plugins/&name;/&name;*.txz
+rmdir /boot/config/plugins/&name; 2>/dev/null
 
 echo ""
 echo "-----------------------------------------------------------"
 echo " Signal Notification Agent has been removed."
-echo " Configuration preserved at:"
-echo "   /boot/config/plugins/&name;/signal.cfg"
-echo " Delete that folder to fully remove all settings."
 echo "-----------------------------------------------------------"
 echo ""
 </INLINE>

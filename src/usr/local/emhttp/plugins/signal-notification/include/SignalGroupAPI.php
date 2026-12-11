@@ -49,6 +49,14 @@ if (empty($url)) {
     exit;
 }
 
+// Only plain web addresses: curl would also follow file://, gopher:// and
+// other schemes, which have no business here.
+$scheme = strtolower((string)parse_url($url, PHP_URL_SCHEME));
+if (!in_array($scheme, ['http', 'https'], true) || !parse_url($url, PHP_URL_HOST)) {
+    echo json_encode(['error' => 'Signal-CLI URL must be an http:// or https:// address']);
+    exit;
+}
+
 // Ensure URL doesn't have trailing slash
 $url = rtrim($url, '/');
 $rpcUrl = $url . '/api/v1/rpc';
@@ -133,7 +141,7 @@ function detectApiType($url) {
         $acctResult = signalRest($url, 'GET', '/v1/accounts');
         if (!isset($acctResult['error']) && $acctResult['httpCode'] === 200 && is_array($acctResult['data'])) {
             foreach ($acctResult['data'] as $acct) {
-                if (is_string($acct) && strpos($acct, '+') === 0) {
+                if (is_string($acct) && preg_match('/^\+[0-9]{6,15}$/', $acct)) {
                     $account = $acct;
                     break;
                 }
@@ -166,10 +174,20 @@ function saveApiType($cfgFile, $type, $account = '', $detectedUrl = '') {
     }
     $lines = [];
     foreach ($cfg as $k => $v) {
+        // A quote, backslash or line break in a value would end it early and
+        // start a new line of its own, so those never reach the file.
+        $v = preg_replace('/["\\\\\x00-\x1F\x7F]/', '', (string)$v);
         $lines[] = "$k=\"$v\"";
     }
+    $content = implode("\n", $lines) . "\n";
+    // signal.cfg lives on the USB flash drive and the settings page re-tests
+    // the connection on every visit; rewrite it only when something changed.
+    if (is_file($cfgFile) && @file_get_contents($cfgFile) === $content) {
+        return;
+    }
     @mkdir(dirname($cfgFile), 0755, true);
-    file_put_contents($cfgFile, implode("\n", $lines) . "\n");
+    file_put_contents($cfgFile, $content);
+    @chmod($cfgFile, 0600);
 }
 
 // --- Read API type from config ---
